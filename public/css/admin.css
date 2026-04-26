@@ -1,0 +1,140 @@
+:root {
+    --primary-color: #3b141c;
+    --secondary-color: #f3961c;
+    --success: #4caf50;
+    --danger: #d32f2f;
+    --processing: #ff6f61;
+}
+
+/* 🌟 General Styles */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: var(--primary-color);
+    color: #fff;
+}
+
+h1 {
+    text-align: center;
+    padding: 20px;
+    color: var(--secondary-color);
+    font-size: 2.5rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* 🌟 Table */
+table {
+    width: 90%;
+    margin: 30px auto;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    color: var(--primary-color);
+}
+
+thead {
+    background: var(--secondary-color);
+    color: var(--primary-color);
+}
+
+th,
+td {
+    padding: 16px;
+    text-align: center;
+    font-size: 1rem;
+    border-bottom: 1px solid #eee;
+}
+
+tbody tr:hover {
+    background: #fef3e7;
+    transition: background 0.3s;
+}
+
+th {
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+/* 🌟 Status Badges */
+.status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.85rem;
+    color: #fff;
+}
+
+.status-pending {
+    background: var(--secondary-color);
+    color: var(--primary-color);
+}
+
+.status-completed {
+    background: var(--success);
+}
+
+.status-cancelled {
+    background: var(--danger);
+}
+
+.status-processing {
+    background: var(--processing);
+}
+
+/* 🌟 Buttons */
+button {
+    border: none;
+    padding: 8px 14px;
+    border-radius: 25px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin: 3px;
+    color: #fff;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.3);
+}
+
+.btn-pending {
+    background: var(--secondary-color);
+    color: var(--primary-color);
+}
+
+.btn-processing {
+    background: var(--processing);
+}
+
+.btn-completed {
+    background: var(--success);
+}
+
+.btn-cancelled {
+    background: var(--danger);
+}
+
+/* 🌟 Responsive */
+@media(max-width: 768px) {
+    table {
+        width: 100%;
+        font-size: 0.9rem;
+    }
+
+    th,
+    td {
+        padding: 10px;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+}

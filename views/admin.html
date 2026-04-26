@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+  <h1>📋 Orders Dashboard</h1>
+  <table>
+    <thead>
+      <tr>
+        <th>Order ID</th>
+        <th>User</th>
+        <th>Items</th>
+        <th>Status</th>
+        <th>Change Status</th>
+      </tr>
+    </thead>
+    <tbody id="ordersTable">
+    </tbody>
+  </table>
+
+  <script>
+    // ✅ Fetch and render orders
+    async function loadOrders() {
+      const res = await fetch("/admin/orders");
+      const data = await res.json();
+      const tbody = document.getElementById("ordersTable");
+      tbody.innerHTML = "";
+
+      data.orders.forEach(order => {
+        const tr = document.createElement("tr");
+
+        // ✅ Render items properly
+        const itemsList = order.items.map(i => {
+          return `${i.product_name} (x${i.quantity}) - ₹${i.price}`;
+        }).join("<br>");
+
+        // ✅ Status badge
+        let statusClass = "";
+        if (order.status === "completed") statusClass = "status-completed";
+        else if (order.status === "pending") statusClass = "status-pending";
+        else if (order.status === "cancelled") statusClass = "status-cancelled";
+        else if (order.status === "processing") statusClass = "status-processing";
+
+        tr.innerHTML = `
+          <td>${order.id}</td>
+          <td>${order.user_id}</td>
+          <td>${itemsList}</td>
+          <td><span class="status ${statusClass}">${order.status}</span></td>
+          <td>
+            <button class="btn-completed" onclick="updateStatus(${order.id}, 'completed')">✅ Complete</button>
+            <button class="btn-pending" onclick="updateStatus(${order.id}, 'pending')">⏳ Pending</button>
+            <button class="btn-processing" onclick="updateStatus(${order.id}, 'processing')">🔄 Processing</button>
+            <button class="btn-cancelled" onclick="updateStatus(${order.id}, 'cancelled')">❌ Cancel</button>
+          </td>
+        `;
+
+        tbody.appendChild(tr);
+      });
+    }
+
+    // ✅ Update status function
+    async function updateStatus(orderId, status) {
+      await fetch("/admin/update-order-status", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ order_id: orderId, status })
+      });
+      loadOrders(); // refresh after update
+    }
+
+    // Load on page start
+    loadOrders();
+  </script>
+</body>
+</html>

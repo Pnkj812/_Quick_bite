@@ -1,0 +1,62 @@
+body {
+ font-family: Arial, sans-serif;
+ margin: 0;
+ padding: 0;
+ display: flex;
+ justify-content: center;
+ align-items: center;
+ height: 100vh;
+ background-color: #ffffff;
+ }
+ .login-container {
+       background:linear-gradient(to right,#fa953c, #fd6a53);
+       padding: 30px 45px;
+       border-radius: 10px;
+       box-shadow: 0 4px 8px rgba(0, 0, 0, 1.0);
+       width: 300px;
+   }
+ .login-container h1 {
+       text-align: center; 
+       color: #682331;
+       margin-bottom: 20px;
+   }
+ .login-container label {
+       display: block;
+       margin-bottom: 5px;
+       color: #682331;
+       font-size: 14px;
+   }
+ .login-container input[type="email"],
+ .login-container input[type="password"] {
+       width: 100%;
+       padding: 10px;
+       margin-bottom: 15px;
+       border: 1px solid #dcdada;
+       border-radius: 5px;
+       font-size: 14px;
+   }
+ .login-container button {
+       width: 106%;
+       padding: 10px;
+       background-color: #682331;
+       color: white;
+       font-weight: bold;
+       border: none;
+       border-radius: 5px;
+       font-size: 16px;
+       cursor: pointer;
+  }                                                                                                                                                                                                                                                                                                                                                                                                  
+.login-container .Mfooter {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 14px;
+      color: #682331;
+  }
+.login-container .Mfooter a {
+      color: black;
+      font-weight: bold;
+      text-decoration: none;
+  }
+.login-container .Mfooter a:hover {
+      text-decoration: underline;
+  }

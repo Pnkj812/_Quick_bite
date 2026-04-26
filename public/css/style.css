@@ -1,0 +1,38 @@
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family:'Times New Roman', Times, serif;
+    background-image: url(assests/Image2.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+
+}
+
+.Container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 50px; 
+    position: relative; 
+    padding-left: 20px; 
+}
+
+.Mcontent {
+    text-align: center;
+    font-size: 8vw;
+    font-weight: bold;
+    color: #3bd12c;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    background: linear-gradient(to left, #fd8a25, #f24429);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.Mcontent:hover {
+    transform: scale(1.1);
+   
+}
